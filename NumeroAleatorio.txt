@@ -1,0 +1,31 @@
+import kotlin.random.Random
+
+fun main() {
+    val numeroRandom = Random.nextInt(1, 100)
+    var aleatorio: Int? = null
+
+    println("Tienes que adivinar el número aleatorio entre 1 y 100")
+
+    while (aleatorio != numeroRandom) {
+        print("Pon tu número: ")
+        val input = readLine()
+
+        aleatorio = input?.toIntOrNull()
+        if (aleatorio == null || aleatorio !in 1..100) {
+            println("Valor incorrecto, escribe un número del 1 al 100.")
+            continue
+        }
+
+        when {
+            aleatorio == numeroRandom -> {
+                println("Adivinaste el número $numeroRandom.")
+            }
+            aleatorio < numeroRandom -> {
+                println("Mayor que $aleatorio. Intenta otra vez.")
+            }
+            aleatorio > numeroRandom -> {
+                println("Menor que $aleatorio. Intenta otra vez.")
+            }
+        }
+    }
+}
